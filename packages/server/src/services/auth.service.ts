@@ -213,11 +213,15 @@ export class AuthService {
         decoded = jwt.verify(empcloudToken, publicKey, {
           algorithms: ["RS256"],
         }) as jwt.JwtPayload;
+      } else if (process.env.NODE_ENV === "production") {
+        // Fail closed: a missing/unreadable core key must not downgrade SSO to the local secret.
+        throw new AppError(503, "SSO_NOT_CONFIGURED", "SSO is not configured");
       } else {
-        // Fallback: verify with local secret (HS256) — still validates signature
+        // Dev fallback: verify with local secret (HS256) — still validates signature
         decoded = jwt.verify(empcloudToken, config.jwt.secret) as jwt.JwtPayload;
       }
     } catch (err: any) {
+      if (err instanceof AppError) throw err;
       if (err.name === "TokenExpiredError") {
         throw new AppError(401, "SSO_TOKEN_EXPIRED", "SSO token has expired");
       }

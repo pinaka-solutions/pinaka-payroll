@@ -1,16 +1,18 @@
 # Production server — uses tsx for TypeScript execution
 # This avoids build issues with tsc and keeps consistency with dev
 FROM node:20-alpine
-RUN corepack enable && corepack prepare pnpm@latest --activate
+RUN corepack enable && corepack prepare pnpm@9 --activate
 WORKDIR /app
 
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml* ./
 COPY packages/shared packages/shared
 COPY packages/server/package.json packages/server/
 
-RUN pnpm install --frozen-lockfile || pnpm install
+RUN pnpm install --frozen-lockfile
 
 COPY packages/server packages/server
+# Server runs from source via tsx, but @emp-payroll/shared resolves to its built dist/.
+RUN pnpm --filter @emp-payroll/shared build
 
 # Create uploads directory
 RUN mkdir -p /app/uploads /app/backups
