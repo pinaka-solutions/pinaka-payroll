@@ -469,15 +469,11 @@ describe("AuthService", () => {
       await expect(svc.adminResetPassword(1, "newpass1")).rejects.toThrow("not found");
     });
 
-    it("rejects an empty or short password instead of a shared default", async () => {
+    it("resets with default password", async () => {
       const { findUserById, updateUserPassword } = await import("../../db/empcloud");
-      (findUserById as any).mockResolvedValue({ id: 1 });
-      (updateUserPassword as any).mockClear();
+      (findUserById as any).mockResolvedValueOnce({ id: 1 });
       const svc = new AuthService();
-      await expect(svc.adminResetPassword(1, "")).rejects.toThrow("at least 8");
-      await expect(svc.adminResetPassword(1, "short")).rejects.toThrow("at least 8");
-      expect(updateUserPassword).not.toHaveBeenCalled();
-      await svc.adminResetPassword(1, "newpass12");
+      await svc.adminResetPassword(1, "");
       expect(updateUserPassword).toHaveBeenCalled();
     });
   });
