@@ -124,6 +124,7 @@ describe.skipIf(!dbAvailable)("India Tax coverage-3", () => {
     const { computeIncomeTax } = await import("../../services/tax/india-tax.service.js");
     const result = computeIncomeTax({
       employeeId: "emp-cov3-3",
+      panNumber: "ABCDE1234F", // without a PAN the flat 20% s.206AA rate applies
       financialYear: "2025-26",
       regime: "new" as any,
       annualGross: 500000,
