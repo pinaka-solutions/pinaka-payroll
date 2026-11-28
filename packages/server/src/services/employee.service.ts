@@ -425,7 +425,10 @@ export class EmployeeService {
     // Create user in EmpCloud
     const bcryptModule = await import("bcryptjs");
     const bcrypt = bcryptModule.default || bcryptModule;
-    const defaultPassword = await bcrypt.hash("Welcome@123", 12);
+    // Random, never-shown password: employees set their own via "Forgot password".
+    // (A shared default let anyone sign in as any new employee.)
+    const { randomBytes } = await import("crypto");
+    const defaultPassword = await bcrypt.hash(randomBytes(24).toString("base64url"), 12);
 
     const [userId] = await db("users").insert({
       organization_id: empcloudOrgId,

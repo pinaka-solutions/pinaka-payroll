@@ -84,9 +84,9 @@ const DEFAULT_TEMPLATES: Record<string, { subject: string; body: string }> = {
     <div style="background:#f3f4f6;padding:16px;border-radius:8px;margin:20px 0">
       <p style="margin:0;font-size:14px"><strong>Employee Code:</strong> {{employee_code}}</p>
       <p style="margin:8px 0 0;font-size:14px"><strong>Email:</strong> {{email}}</p>
-      <p style="margin:8px 0 0;font-size:14px"><strong>Default Password:</strong> Welcome@123</p>
+      <p style="margin:8px 0 0;font-size:14px">To sign in the first time, open the login page and choose <strong>Forgot password</strong> to set your password.</p>
     </div>
-    <p style="color:#6b7280;font-size:13px">Please log in and change your password immediately.</p>
+    <p style="color:#6b7280;font-size:13px">Use the email address above when resetting your password.</p>
   </div>
 </div>
 </body></html>`,
@@ -139,7 +139,10 @@ export class EmailTemplateService {
   /**
    * Get a template by name. Checks org-specific override first, falls back to default.
    */
-  async getTemplate(templateName: string, _orgId?: string): Promise<{ subject: string; body: string }> {
+  async getTemplate(
+    templateName: string,
+    _orgId?: string,
+  ): Promise<{ subject: string; body: string }> {
     // In future: check org_email_templates table for override
     // For now, return defaults
     const template = DEFAULT_TEMPLATES[templateName];
@@ -169,12 +172,13 @@ export class EmailTemplateService {
     return Object.keys(DEFAULT_TEMPLATES).map((name) => ({
       name,
       subject: DEFAULT_TEMPLATES[name].subject,
-      description: {
-        payslip: "Monthly payslip notification sent to employees",
-        welcome: "Welcome email sent when a new employee is created",
-        declaration_reminder: "Tax declaration deadline reminder",
-        payroll_approved: "Notification when payroll is approved",
-      }[name] || name,
+      description:
+        {
+          payslip: "Monthly payslip notification sent to employees",
+          welcome: "Welcome email sent when a new employee is created",
+          declaration_reminder: "Tax declaration deadline reminder",
+          payroll_approved: "Notification when payroll is approved",
+        }[name] || name,
     }));
   }
 

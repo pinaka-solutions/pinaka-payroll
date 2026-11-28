@@ -211,8 +211,8 @@ export function EmployeeImportPage() {
                 <p className="mb-1 font-semibold">Notes:</p>
                 <ul className="list-inside list-disc space-y-1">
                   <li>
-                    Default password for all imported employees:{" "}
-                    <code className="rounded bg-blue-100 px-1">Welcome@123</code>
+                    Imported employees set their own password with "Forgot password" on the login
+                    page
                   </li>
                   <li>Date format: YYYY-MM-DD (e.g., 2026-04-01)</li>
                   <li>Gender: male, female, or other</li>

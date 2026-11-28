@@ -349,7 +349,10 @@ export class AuthService {
     const ecUser = await findUserById(empcloudUserId);
     if (!ecUser) throw new AppError(404, "NOT_FOUND", "User not found");
 
-    const hash = await bcrypt.hash(newPassword || "Welcome@123", 12);
+    if (!newPassword || newPassword.length < 8) {
+      throw new AppError(400, "WEAK_PASSWORD", "Password must be at least 8 characters");
+    }
+    const hash = await bcrypt.hash(newPassword, 12);
     await updateUserPassword(ecUser.id, hash);
   }
 
