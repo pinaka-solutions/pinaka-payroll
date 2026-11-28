@@ -432,10 +432,6 @@ describe.skipIf(!dbAvailable)("PayEquityService", () => {
   });
 });
 
-// -- TotalRewardsService ------------------------------------------------------
-
-describe.skipIf(!dbAvailable)("TotalRewardsService", () => {});
-
 // -- AccountingExportService --------------------------------------------------
 
 describe.skipIf(!dbAvailable)("AccountingExportService", () => {
