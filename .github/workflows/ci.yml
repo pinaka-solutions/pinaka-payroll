@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -37,16 +38,12 @@ jobs:
           mysql -h 127.0.0.1 -u root -psecret -e "CREATE DATABASE IF NOT EXISTS empcloud;"
           mysql -h 127.0.0.1 -u root -psecret -e "CREATE DATABASE IF NOT EXISTS emp_payroll;"
       - name: Type check (shared)
-        continue-on-error: true
         run: pnpm --filter @emp-payroll/shared exec tsc --noEmit
       - name: Type check (server)
-        continue-on-error: true
         run: pnpm --filter @emp-payroll/server exec tsc --noEmit
       - name: Type check (client)
-        continue-on-error: true
         run: pnpm --filter @emp-payroll/client exec tsc --noEmit
       - name: Run tests
-        continue-on-error: true
         env:
           DB_HOST: 127.0.0.1
           DB_PORT: 3306
@@ -63,5 +60,4 @@ jobs:
           JWT_SECRET: test-secret
         run: pnpm --filter @emp-payroll/server test
       - name: Build client
-        continue-on-error: true
         run: pnpm --filter @emp-payroll/client build
