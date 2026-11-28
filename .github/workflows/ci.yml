@@ -37,6 +37,8 @@ jobs:
         run: |
           mysql -h 127.0.0.1 -u root -psecret -e "CREATE DATABASE IF NOT EXISTS empcloud;"
           mysql -h 127.0.0.1 -u root -psecret -e "CREATE DATABASE IF NOT EXISTS emp_payroll;"
+      - name: Build shared package
+        run: pnpm --filter @emp-payroll/shared build
       - name: Type check (shared)
         run: pnpm --filter @emp-payroll/shared exec tsc --noEmit
       - name: Type check (server)
