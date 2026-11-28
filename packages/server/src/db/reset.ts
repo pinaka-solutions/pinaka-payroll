@@ -7,7 +7,7 @@ async function run() {
   const db = await initDB();
   logger.info("Rolling back migrations...");
   await db.rollback();
-  logger.info("Running EmpCloud migrations...");
+  logger.info("Running Pinaka HR migrations...");
   await migrateEmpCloudDB();
   logger.info("Running payroll migrations...");
   await db.migrate();

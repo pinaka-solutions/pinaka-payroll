@@ -255,7 +255,7 @@ export class GlobalPayrollService {
     if (userId == null || userId === "") return;
     const id = Number(userId);
     if (!Number.isSafeInteger(id) || id <= 0)
-      throw new AppError(400, "INVALID_EMPLOYEE_LINK", "Select a valid EmpCloud employee");
+      throw new AppError(400, "INVALID_EMPLOYEE_LINK", "Select a valid Pinaka HR employee");
     const user = await findUserById(id);
     if (
       !user ||
@@ -265,7 +265,7 @@ export class GlobalPayrollService {
       throw new AppError(
         400,
         "INVALID_EMPLOYEE_LINK",
-        "The linked EmpCloud employee must belong to this organisation and have the same email",
+        "The linked Pinaka HR employee must belong to this organisation and have the same email",
       );
   }
 

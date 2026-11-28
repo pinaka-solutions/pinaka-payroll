@@ -6,7 +6,7 @@ import { globalEmployeeBulkApiPaths } from "./global-employee-bulk-openapi";
 const apiDoc = {
   openapi: "3.0.3",
   info: {
-    title: "EMP Payroll API",
+    title: "Pinaka Payroll API",
     version: "0.1.0",
     description:
       "Payroll management API with India statutory compliance and jurisdiction-aware UAE payroll, payslips and WPS reporting",
@@ -253,7 +253,7 @@ export function swaggerUIHandler(_req: Request, res: Response) {
   );
   res.setHeader("Content-Type", "text/html");
   res.send(`<!DOCTYPE html>
-<html><head><title>EMP Payroll API Docs</title>
+<html><head><title>Pinaka Payroll API Docs</title>
 <link rel="stylesheet" href="/api/v1/docs/ui/swagger-ui.css">
 </head><body>
 <div id="swagger-ui"></div>

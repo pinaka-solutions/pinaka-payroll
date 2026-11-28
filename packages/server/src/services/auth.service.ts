@@ -372,7 +372,7 @@ export class AuthService {
       const emailSvc = new EmailService();
       await emailSvc.sendRaw({
         to: email,
-        subject: "Password Reset OTP — EMP Payroll",
+        subject: "Password Reset OTP — Pinaka Payroll",
         html: `
           <div style="font-family:sans-serif;max-width:400px;margin:auto;padding:20px;">
             <h2>Password Reset</h2>

@@ -1497,7 +1497,7 @@ export class PayrollService {
           empCode: ecAny.emp_code || null,
           code: noAttendance ? "NO_ATTENDANCE" : "EMPTY_SALARY_STRUCTURE",
           reason: noAttendance
-            ? "No attendance recorded in EmpCloud for this period (0 present + 0 paid leave)"
+            ? "No attendance recorded in Pinaka HR for this period (0 present + 0 paid leave)"
             : !hasEarningComponent
               ? "Salary structure has no active earning components"
               : "Earning components pro-rated to 0 (no paid days?)",

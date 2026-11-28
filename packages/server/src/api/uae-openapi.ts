@@ -290,7 +290,7 @@ export const uaeApiPaths = {
       parameters: [runId],
       summary: "Resolve UAE exit employment and approved settlement/payment status",
       description:
-        "HR admin/manager. Tenant and EmpCloud user links must match the exit. Calculated/paid indicators derive from matching immutable approved payroll and actual bank evidence.",
+        "HR admin/manager. Tenant and Pinaka HR user links must match the exit. Calculated/paid indicators derive from matching immutable approved payroll and actual bank evidence.",
       responses: jsonResponses,
     },
     post: {
@@ -320,7 +320,7 @@ export const uaeApiPaths = {
       tags: ["Self-Service"],
       summary: "List the signed-in employee's approved UAE payslips",
       description:
-        "Uses authenticated organisation and EmpCloud user identity, never a caller-supplied employee ID.",
+        "Uses authenticated organisation and Pinaka HR user identity, never a caller-supplied employee ID.",
       responses: jsonResponses,
     },
   },
@@ -330,7 +330,7 @@ export const uaeApiPaths = {
       parameters: [itemId],
       summary: "Download the signed-in employee's approved UAE payslip",
       description:
-        "Snapshot ownership is checked against the authenticated EmpCloud user and organisation.",
+        "Snapshot ownership is checked against the authenticated Pinaka HR user and organisation.",
       responses: htmlResponses,
     },
   },

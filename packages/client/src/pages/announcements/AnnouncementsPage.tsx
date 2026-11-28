@@ -27,7 +27,7 @@ const categoryColors: Record<string, string> = {
 // EmpCloud is the source of truth for company announcements. This page is
 // read-only: admins manage announcements over in EmpCloud, employees just
 // see them here.
-const EMPCLOUD_ANNOUNCEMENTS_URL = "https://app.empcloud.com/announcements";
+const EMPCLOUD_ANNOUNCEMENTS_URL = "https://app.pinakasolutions.io/announcements";
 
 export function AnnouncementsPage() {
   const { t, i18n } = useTranslation();

@@ -329,7 +329,7 @@ function exportRunIssuesCSV(
       m.name || `#${m.empcloudUserId}`,
       m.code || "",
       String(m.empcloudUserId),
-      "TDS applied at flat 20% (Section 206AA) — PAN missing on payroll profile and EmpCloud record.",
+      "TDS applied at flat 20% (Section 206AA) — PAN missing on payroll profile and Pinaka HR record.",
     ]);
   }
   triggerCsvDownload(`payroll-${run.month}-${run.year}-issues.csv`, headers, rows);
@@ -930,7 +930,7 @@ export function PayrollRunDetailPage() {
             </Button>
           </div>
           <p className="mb-3 text-sm text-amber-700">
-            Section 206AA — when PAN is missing on both the payroll profile and the EmpCloud
+            Section 206AA — when PAN is missing on both the payroll profile and the Pinaka HR
             employee record, TDS defaults to a flat 20% of annual gross. Ask these employees to
             update their PAN, then re-run to recompute at slab rates.
           </p>

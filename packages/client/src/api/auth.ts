@@ -2,9 +2,9 @@
 // User identity comes from EmpCloud master database.
 
 export interface AuthUser {
-  id: number; // EmpCloud user ID
-  empcloudUserId: number; // EmpCloud user ID
-  empcloudOrgId: number; // EmpCloud organization ID
+  id: number; // Pinaka HR user ID
+  empcloudUserId: number; // Pinaka HR user ID
+  empcloudOrgId: number; // Pinaka HR organization ID
   orgId: number; // alias for empcloudOrgId (used by dashboard/audit pages)
   payrollProfileId: string | null; // Payroll DB profile UUID
   role: string;
@@ -70,7 +70,7 @@ export function extractSSOToken(): string | null {
 
   // Mark that this session came from EMP Cloud SSO
   localStorage.setItem("sso_source", "empcloud");
-  const returnUrl = params.get("return_url") || "https://test-empcloud.empcloud.com/dashboard";
+  const returnUrl = params.get("return_url") || "https://app.pinakasolutions.io/dashboard";
   localStorage.setItem("empcloud_return_url", returnUrl);
 
   // Clean the URL immediately so the token doesn't linger

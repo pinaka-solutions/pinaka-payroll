@@ -21,7 +21,7 @@ export class TwoFactorService {
       const emailSvc = new EmailService();
       await emailSvc.sendRaw({
         to: email,
-        subject: "Login Verification Code — EMP Payroll",
+        subject: "Login Verification Code — Pinaka Payroll",
         html: `
           <div style="font-family:sans-serif;max-width:400px;margin:auto;padding:20px;">
             <h2 style="margin:0 0 16px">Login Verification</h2>

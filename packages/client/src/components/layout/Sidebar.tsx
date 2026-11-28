@@ -42,6 +42,7 @@ import {
   PanelLeftOpen,
   X,
 } from "lucide-react";
+import { SourceNotice } from "@/components/SourceNotice";
 
 type Role = "org_admin" | "hr_admin" | "hr_manager" | "employee";
 
@@ -524,7 +525,7 @@ export function Sidebar() {
         {!rail && (
           <div className="min-w-0 flex-1">
             <p className="truncate text-[15px] font-bold leading-tight text-gray-900 dark:text-white">
-              EMP Payroll
+              Pinaka Payroll
             </p>
             <p className="truncate text-xs text-gray-500 dark:text-gray-400">{translatedRole}</p>
           </div>
@@ -750,6 +751,7 @@ export function Sidebar() {
           <LogOut className="h-5 w-5 shrink-0" />
           {!rail && t("sidebar.logout")}
         </button>
+        {!rail && <SourceNotice className="mt-2 px-3" />}
       </div>
     </aside>
   );

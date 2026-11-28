@@ -23,7 +23,7 @@ const FIELD_LABELS: Record<string, string> = {
   salaryAmount: "Salary amount",
   salaryFrequency: "Salary frequency",
   salaryCurrency: "Salary currency",
-  empcloudUserId: "Linked EmpCloud employee",
+  empcloudUserId: "Linked Pinaka HR employee",
   taxId: "Tax ID",
   bankName: "Bank name",
   bankAccount: "Bank account",

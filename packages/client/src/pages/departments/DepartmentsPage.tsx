@@ -173,7 +173,7 @@ export function DepartmentsPage() {
             })}
 
             {/* Unassigned — read-only surface so HR can see who still needs a
-                department. Not a real EmpCloud row, so it can't be deleted. */}
+                department. Not a real Pinaka HR row, so it can't be deleted. */}
             {unassigned.length > 0 && !search && (
               <DeptCard
                 name={UNASSIGNED}

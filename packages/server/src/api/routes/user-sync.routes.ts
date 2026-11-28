@@ -74,7 +74,7 @@ router.post("/sync", async (req: Request, res: Response) => {
         signal: AbortSignal.timeout(5000),
       });
     } catch (err: any) {
-      console.error("Failed to notify EmpCloud:", err.message);
+      console.error("Failed to notify Pinaka HR:", err.message);
     }
 
     return res.status(201).json({ success: true, message: "Profile created", data: { id } });

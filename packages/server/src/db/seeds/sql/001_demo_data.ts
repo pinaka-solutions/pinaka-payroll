@@ -617,8 +617,8 @@ export async function seed(knex: Knex): Promise<void> {
   await knex.raw("SET FOREIGN_KEY_CHECKS = 1");
 
   console.log("✅ Seed data created (dual-DB model):");
-  console.log(`   EmpCloud Org: TechNova Solutions (ID: ${orgId})`);
-  console.log(`   EmpCloud Users: ${userIds.length}`);
+  console.log(`   Pinaka HR Org: TechNova Solutions (ID: ${orgId})`);
+  console.log(`   Pinaka HR Users: ${userIds.length}`);
   console.log(`   Payroll Profiles: ${profileIds.length}`);
   console.log(`   Salary Structure: Standard CTC Structure`);
   console.log(`   Payroll Run: ${monthNames[runMonth]} ${runYear} (paid)`);

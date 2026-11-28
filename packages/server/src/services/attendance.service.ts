@@ -617,7 +617,7 @@ export class AttendanceService {
         // EmpCloud write silently failed for every user).
         // eslint-disable-next-line no-console
         console.warn(
-          `[attendance.import] EmpCloud projection failed for user ${empcloudUserId} ${month}/${year}:`,
+          `[attendance.import] Pinaka HR projection failed for user ${empcloudUserId} ${month}/${year}:`,
           (err as any)?.message || err,
         );
         empcloudProjectionFailures.push({

@@ -97,13 +97,13 @@ export const config = {
       process.env.SENDGRID_FROM_EMAIL ||
       process.env.EMAIL_FROM_EMAIL ||
       process.env.SMTP_FROM ||
-      "payroll@empcloud.com",
-    fromName: process.env.SENDGRID_FROM_NAME || process.env.EMAIL_FROM_NAME || "EMP Payroll",
+      "payroll@pinakasolutions.io",
+    fromName: process.env.SENDGRID_FROM_NAME || process.env.EMAIL_FROM_NAME || "Pinaka Payroll",
     host: process.env.SMTP_HOST || "",
     port: parseInt(process.env.SMTP_PORT || "587"),
     user: process.env.SMTP_USER || "",
     password: process.env.SMTP_PASS || process.env.SMTP_PASSWORD || "",
-    from: process.env.SMTP_FROM || process.env.SENDGRID_FROM_EMAIL || "payroll@empcloud.com",
+    from: process.env.SMTP_FROM || process.env.SENDGRID_FROM_EMAIL || "payroll@pinakasolutions.io",
   },
 
   // CORS

@@ -50,7 +50,7 @@ export async function initEmpCloudDB(): Promise<Knex> {
 
   // Verify connection
   await empcloudDb.raw("SELECT 1");
-  logger.info(`EmpCloud database connected (${dbConfig.host}:${dbConfig.port}/${dbConfig.name})`);
+  logger.info(`Pinaka HR database connected (${dbConfig.host}:${dbConfig.port}/${dbConfig.name})`);
 
   return empcloudDb;
 }
@@ -60,7 +60,7 @@ export async function initEmpCloudDB(): Promise<Knex> {
  */
 export function getEmpCloudDB(): Knex {
   if (!empcloudDb) {
-    throw new Error("EmpCloud database not initialized. Call initEmpCloudDB() first.");
+    throw new Error("Pinaka HR database not initialized. Call initEmpCloudDB() first.");
   }
   return empcloudDb;
 }
@@ -72,7 +72,7 @@ export async function migrateEmpCloudDB(): Promise<void> {
   const db = getEmpCloudDB();
   const { up } = await import("./empcloud-schema");
   await up(db);
-  logger.info("EmpCloud schema migration applied");
+  logger.info("Pinaka HR schema migration applied");
 }
 
 /**

@@ -79,8 +79,8 @@ app.use(
       if (!origin) return callback(null, true);
       // Allow all origins if configured with "*"
       if (config.cors.origin === "*") return callback(null, true);
-      // Allow empcloud.com subdomains (production & test)
-      if (origin.endsWith(".empcloud.com") && origin.startsWith("https://")) {
+      // Allow pinakasolutions.io subdomains (production & staging)
+      if (origin.endsWith(".pinakasolutions.io") && origin.startsWith("https://")) {
         return callback(null, true);
       }
       // In development, allow all localhost and ngrok origins

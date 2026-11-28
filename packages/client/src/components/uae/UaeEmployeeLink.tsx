@@ -28,23 +28,23 @@ export function UaeEmployeeLink({
     <fieldset className="space-y-3 rounded-lg border p-3">
       <legend className="px-1 text-sm font-medium">Employee payslip access</legend>
       <p className="text-xs text-gray-500">
-        Link an existing EmpCloud employee in this organisation to enable payslips. The linked
+        Link an existing Pinaka HR employee in this organisation to enable payslips. The linked
         account must have the same email as this employee.
       </p>
       <Input
-        label="Find EmpCloud employee by name or email"
-        aria-label="Find EmpCloud employee by name or email"
+        label="Find Pinaka HR employee by name or email"
+        aria-label="Find Pinaka HR employee by name or email"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
       <SelectField
-        label="Linked EmpCloud employee"
-        aria-label="Linked EmpCloud employee"
+        label="Linked Pinaka HR employee"
+        aria-label="Linked Pinaka HR employee"
         value={value == null ? "" : String(value)}
         options={[
           { value: "", label: "Not linked" },
           ...(value != null && !people.some((person) => Number(person.id) === value)
-            ? [{ value: String(value), label: `Linked EmpCloud user ${value}` }]
+            ? [{ value: String(value), label: `Linked Pinaka HR user ${value}` }]
             : []),
           ...people.map((person) => ({
             value: String(person.id),

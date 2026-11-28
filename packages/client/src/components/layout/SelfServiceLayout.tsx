@@ -15,6 +15,7 @@ import {
 import { Avatar } from "@/components/ui/Avatar";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { isLoggedIn, getUser, logout } from "@/api/auth";
+import { SourceNotice } from "@/components/SourceNotice";
 import { useTranslation } from "react-i18next";
 
 const navItems = [
@@ -50,7 +51,7 @@ export function SelfServiceLayout() {
             <DollarSign className="h-5 w-5 text-white" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-bold text-gray-900">EMP Payroll</p>
+            <p className="text-sm font-bold text-gray-900">Pinaka Payroll</p>
             <p className="text-xs text-gray-400">{t("selfService.employeePortal")}</p>
           </div>
           <LanguageSwitcher showCode={false} />
@@ -107,6 +108,7 @@ export function SelfServiceLayout() {
             <LogOut className="h-5 w-5" />
             {t("sidebar.logout")}
           </button>
+          <SourceNotice className="mt-2 px-3" />
         </div>
       </aside>
 

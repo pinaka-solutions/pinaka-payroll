@@ -5,7 +5,7 @@ export function BackToDashboard() {
   if (!isSSO) return null;
 
   const returnUrl =
-    localStorage.getItem("empcloud_return_url") || "https://test-empcloud.empcloud.com/dashboard";
+    localStorage.getItem("empcloud_return_url") || "https://app.pinakasolutions.io/dashboard";
 
   return (
     <a
@@ -13,7 +13,7 @@ export function BackToDashboard() {
       className="flex items-center gap-1.5 text-sm text-gray-500 transition-colors hover:text-gray-800"
     >
       <ArrowLeft className="h-4 w-4" />
-      <span>EMP Cloud</span>
+      <span>Pinaka HR</span>
     </a>
   );
 }

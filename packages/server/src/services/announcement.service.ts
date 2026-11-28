@@ -33,9 +33,9 @@ function mapEmpCloudRow(r: any, orgId: number): PayrollAnnouncement {
     title: r.title,
     content: r.content,
     priority: (r.priority as PayrollAnnouncement["priority"]) || "normal",
-    category: "general", // EmpCloud schema has no category; default
+    category: "general", // Pinaka HR schema has no category; default
     author_id: r.created_by ?? null,
-    is_pinned: 0, // EmpCloud has no pin concept
+    is_pinned: 0, // Pinaka HR has no pin concept
     is_active: r.is_active ? 1 : 0,
     publish_at: r.published_at,
     expires_at: r.expires_at,

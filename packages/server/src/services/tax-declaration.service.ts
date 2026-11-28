@@ -804,7 +804,7 @@ export class TaxDeclarationService {
               }
             }
           } else {
-            logger.warn(`tax-declaration auto-provision: EmpCloud user ${numeric} not found`);
+            logger.warn(`tax-declaration auto-provision: Pinaka HR user ${numeric} not found`);
           }
         } catch (lookupErr: any) {
           logger.error(

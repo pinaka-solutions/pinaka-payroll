@@ -12,10 +12,13 @@ export class NotificationService {
    * Send tax declaration deadline reminders to all employees who haven't
    * submitted their proofs yet for the given financial year.
    */
-  async sendDeclarationReminders(orgId: string, params: {
-    financialYear: string;
-    deadlineDate: string;
-  }): Promise<{ sent: number; skipped: number }> {
+  async sendDeclarationReminders(
+    orgId: string,
+    params: {
+      financialYear: string;
+      deadlineDate: string;
+    },
+  ): Promise<{ sent: number; skipped: number }> {
     const employees = await this.db.findMany<any>("employees", {
       filters: { org_id: orgId, is_active: true },
       limit: 10000,
@@ -38,15 +41,17 @@ export class NotificationService {
       if (!hasSubmitted) {
         try {
           const subject = this.tmplSvc.render(template.subject, {
-            org_name: org?.name || "EMP Payroll",
+            org_name: org?.name || "Pinaka Payroll",
             employee_name: emp.first_name,
           });
           const body = this.tmplSvc.render(template.body, {
             employee_name: emp.first_name,
-            org_name: org?.name || "EMP Payroll",
+            org_name: org?.name || "Pinaka Payroll",
             financial_year: params.financialYear,
             deadline_date: new Date(params.deadlineDate).toLocaleDateString("en-IN", {
-              day: "numeric", month: "long", year: "numeric",
+              day: "numeric",
+              month: "long",
+              year: "numeric",
             }),
           });
           await this.emailSvc.sendRaw({ to: emp.email, subject, html: body });
@@ -74,13 +79,13 @@ export class NotificationService {
     const template = await this.tmplSvc.getTemplate("welcome", emp.org_id);
 
     const subject = this.tmplSvc.render(template.subject, {
-      org_name: org?.name || "EMP Payroll",
+      org_name: org?.name || "Pinaka Payroll",
     });
     const body = this.tmplSvc.render(template.body, {
       employee_name: emp.first_name,
       employee_code: emp.employee_code,
       email: emp.email,
-      org_name: org?.name || "EMP Payroll",
+      org_name: org?.name || "Pinaka Payroll",
     });
 
     return this.emailSvc.sendRaw({ to: emp.email, subject, html: body });
@@ -95,11 +100,28 @@ export class NotificationService {
 
     const org = await this.db.findById<any>("organizations", orgId);
     const template = await this.tmplSvc.getTemplate("payroll_approved", orgId);
-    const monthNames = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const monthNames = [
+      "",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
 
-    const fmt = (n: number) => new Intl.NumberFormat("en-IN", {
-      style: "currency", currency: org?.currency || "INR", maximumFractionDigits: 0,
-    }).format(n);
+    const fmt = (n: number) =>
+      new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: org?.currency || "INR",
+        maximumFractionDigits: 0,
+      }).format(n);
 
     // Find HR admins to notify
     const admins = await this.db.findMany<any>("employees", {
@@ -110,14 +132,14 @@ export class NotificationService {
     for (const admin of admins.data) {
       const subject = this.tmplSvc.render(template.subject, {
         period: `${monthNames[run.month]} ${run.year}`,
-        org_name: org?.name || "EMP Payroll",
+        org_name: org?.name || "Pinaka Payroll",
       });
       const body = this.tmplSvc.render(template.body, {
         period: `${monthNames[run.month]} ${run.year}`,
         employee_count: String(run.employee_count || 0),
         gross_pay: fmt(run.total_gross),
         net_pay: fmt(run.total_net),
-        org_name: org?.name || "EMP Payroll",
+        org_name: org?.name || "Pinaka Payroll",
       });
       await this.emailSvc.sendRaw({ to: admin.email, subject, html: body });
     }

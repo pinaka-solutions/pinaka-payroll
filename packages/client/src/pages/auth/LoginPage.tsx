@@ -8,6 +8,7 @@ import { useLogin } from "@/api/hooks";
 import { apiPost } from "@/api/client";
 import { saveAuth } from "@/api/auth";
 import toast from "react-hot-toast";
+import { SourceNotice } from "@/components/SourceNotice";
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -113,7 +114,7 @@ export function LoginPage() {
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20">
               <DollarSign className="h-7 w-7 text-white" />
             </div>
-            <span className="text-2xl font-bold">EMP Payroll</span>
+            <span className="text-2xl font-bold">Pinaka Payroll</span>
           </div>
           <h2 className="mb-4 text-3xl font-bold leading-tight">Streamline payroll management</h2>
           <p className="text-brand-100 text-lg leading-relaxed">
@@ -147,7 +148,7 @@ export function LoginPage() {
             <div className="bg-brand-600 flex h-10 w-10 items-center justify-center rounded-xl">
               <DollarSign className="h-6 w-6 text-white" />
             </div>
-            <span className="text-xl font-bold text-gray-900">EMP Payroll</span>
+            <span className="text-xl font-bold text-gray-900">Pinaka Payroll</span>
           </div>
 
           <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
@@ -248,7 +249,7 @@ export function LoginPage() {
             </button>
           </p>
 
-          <p className="mt-4 text-center text-xs text-gray-400">Part of the EMP HRMS ecosystem</p>
+          <SourceNotice className="mt-4 text-center" />
         </div>
       </div>
 

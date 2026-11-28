@@ -232,7 +232,7 @@ export class UaeExitService {
       throw new AppError(
         409,
         "INVALID_EMPLOYEE_LINK",
-        "The linked EmpCloud employee must belong to this organisation",
+        "The linked Pinaka HR employee must belong to this organisation",
       );
     if (
       !["active", "offboarding"].includes(employee.status) ||

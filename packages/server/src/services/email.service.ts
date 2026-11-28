@@ -213,7 +213,7 @@ export class EmailService {
 <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;margin:0;padding:0;background:#f9fafb">
 <div style="max-width:600px;margin:0 auto;padding:40px 20px">
   <div style="background:#4f46e5;color:white;padding:24px;border-radius:12px 12px 0 0;text-align:center">
-    <h1 style="margin:0;font-size:20px">${org?.name || "EMP Payroll"}</h1>
+    <h1 style="margin:0;font-size:20px">${org?.name || "Pinaka Payroll"}</h1>
     <p style="margin:8px 0 0;opacity:0.8;font-size:14px">Payslip for ${period}</p>
   </div>
 
@@ -250,14 +250,14 @@ export class EmailService {
   </div>
 
   <div style="padding:16px;text-align:center;color:#9ca3af;font-size:12px;border-radius:0 0 12px 12px;background:#f9fafb;border:1px solid #e5e7eb;border-top:none">
-    This is an automated email from ${org?.name || "EMP Payroll"}. Do not reply.
+    This is an automated email from ${org?.name || "Pinaka Payroll"}. Do not reply.
   </div>
 </div>
 </body></html>`;
 
     return this.sendEmail({
       to: employee.email,
-      subject: `Your Payslip for ${period} — ${org?.name || "EMP Payroll"}`,
+      subject: `Your Payslip for ${period} — ${org?.name || "Pinaka Payroll"}`,
       html,
     });
   }
