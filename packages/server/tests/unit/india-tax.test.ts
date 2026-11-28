@@ -6,6 +6,7 @@ describe("India Income Tax Engine", () => {
   const baseInput = {
     employeeId: "emp-1",
     financialYear: "2025-2026",
+    panNumber: "ABCDE1234F", // without a PAN the engine applies the flat 20% s.206AA rate
     annualGross: 1200000,
     basicAnnual: 480000,
     hraAnnual: 240000,

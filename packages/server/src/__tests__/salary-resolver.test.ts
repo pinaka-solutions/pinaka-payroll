@@ -108,7 +108,7 @@ describe("resolveSalaryComponents", () => {
     expect(result.find((c) => c.code === "HRA")!.monthlyAmount).toBe(20_000);
   });
 
-  it("ignores deductions in earnings sum (they're computed elsewhere)", () => {
+  it("returns deductions but keeps them out of the earnings sum", () => {
     const result = resolveSalaryComponents(
       [
         earning("BASIC", "percentage", 40, "CTC"),
@@ -117,8 +117,9 @@ describe("resolveSalaryComponents", () => {
       ],
       1_200_000,
     );
-    // Result should only contain earnings; SA balance absorbs gross - basic.
-    expect(result.every((c) => c.code !== "CANTEEN")).toBe(true);
+    // Deductions are returned (so payslips show them) but SA balance still
+    // absorbs gross - basic, i.e. the deduction is not counted toward gross.
+    expect(result.find((c) => c.code === "CANTEEN")?.type).toBe("deduction");
     expect(result.find((c) => c.code === "SA")!.monthlyAmount).toBe(60_000);
   });
 

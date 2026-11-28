@@ -255,15 +255,16 @@ describe("LoanService", () => {
     it("should sum EMI amounts for active loans", async () => {
       mockDb.findMany.mockResolvedValue({
         data: [
-          { id: "l1", emi_amount: 5000 },
-          { id: "l2", emi_amount: 3000 },
+          { id: "l1", emi_amount: 5000, outstanding_amount: 50000 },
+          { id: "l2", emi_amount: 3000, outstanding_amount: 1200 }, // last instalment: capped
+          { id: "l3", emi_amount: 1000, custom_emi_amount: 2000 }, // no outstanding: not capped, not NaN
         ],
-        total: 2,
+        total: 3,
       });
 
       const result = await service.getActiveEMIs("emp-1");
 
-      expect(result).toBe(8000);
+      expect(result).toBe(5000 + 1200 + 2000);
     });
 
     it("should return 0 when no active loans", async () => {

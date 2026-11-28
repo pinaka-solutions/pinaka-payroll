@@ -47,6 +47,7 @@ describe("India Tax computeIncomeTax", () => {
   it("zero income returns zero tax (new regime)", () => {
     const result = computeIncomeTax({
       employeeId: "e1",
+      panNumber: "ABCDE1234F",
       financialYear: "2025-26",
       regime: "new",
       annualGross: 0,
@@ -66,6 +67,7 @@ describe("India Tax computeIncomeTax", () => {
   it("income below rebate limit (new regime) has zero tax", () => {
     const result = computeIncomeTax({
       employeeId: "e2",
+      panNumber: "ABCDE1234F",
       financialYear: "2025-26",
       regime: "new",
       annualGross: 1000000,
@@ -85,6 +87,7 @@ describe("India Tax computeIncomeTax", () => {
   it("high income (old regime) computes correct slabs", () => {
     const result = computeIncomeTax({
       employeeId: "e3",
+      panNumber: "ABCDE1234F",
       financialYear: "2025-26",
       regime: "old",
       annualGross: 2000000,
@@ -106,6 +109,7 @@ describe("India Tax computeIncomeTax", () => {
   it("HRA exemption computed for old regime with rent", () => {
     const result = computeIncomeTax({
       employeeId: "e4",
+      panNumber: "ABCDE1234F",
       financialYear: "2025-26",
       regime: "old",
       annualGross: 1200000,
@@ -126,6 +130,7 @@ describe("India Tax computeIncomeTax", () => {
   it("80CCD(1B) NPS deduction applied in old regime", () => {
     const result = computeIncomeTax({
       employeeId: "e5",
+      panNumber: "ABCDE1234F",
       financialYear: "2025-26",
       regime: "old",
       annualGross: 1500000,
@@ -154,6 +159,7 @@ describe("India Tax computeIncomeTax", () => {
   it("marginal relief applied for new regime near 12L", () => {
     const result = computeIncomeTax({
       employeeId: "e6",
+      panNumber: "ABCDE1234F",
       financialYear: "2025-26",
       regime: "new",
       annualGross: 1330000,
@@ -174,6 +180,7 @@ describe("India Tax computeIncomeTax", () => {
   it("taxAlreadyPaid reduces remainingTax", () => {
     const result = computeIncomeTax({
       employeeId: "e7",
+      panNumber: "ABCDE1234F",
       financialYear: "2025-26",
       regime: "new",
       annualGross: 2000000,
@@ -192,6 +199,7 @@ describe("India Tax computeIncomeTax", () => {
   it("monthsWorked=1 caps monthly TDS", () => {
     const result = computeIncomeTax({
       employeeId: "e8",
+      panNumber: "ABCDE1234F",
       financialYear: "2025-26",
       regime: "new",
       annualGross: 3000000,
@@ -331,13 +339,13 @@ describe("India Statutory — computeProfessionalTax", () => {
     computeProfessionalTax = mod.computeProfessionalTax;
   });
 
-  it("Karnataka PT for salary > 15000", () => {
+  it("Karnataka PT for salary >= 25000", () => {
     const result = computeProfessionalTax({
       employeeId: "e1",
       month: 4,
       year: 2025,
       state: "KA",
-      grossSalary: 20000,
+      grossSalary: 30000, // Karnataka PT starts at 25,000 (2025 amendment)
     });
     expect(result.taxAmount).toBe(200);
   });
@@ -419,7 +427,7 @@ describe("India Statutory — computeProfessionalTax", () => {
       month: 4,
       year: 2025,
       state: "ka",
-      grossSalary: 20000,
+      grossSalary: 30000, // Karnataka PT starts at 25,000 (2025 amendment)
     });
     expect(result.taxAmount).toBe(200);
   });

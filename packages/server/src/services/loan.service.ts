@@ -356,7 +356,9 @@ export class LoanService {
     // outstanding so the last instalment is the natural settlement.
     return result.data.reduce((sum: number, l: any) => {
       const base = Number(l.custom_emi_amount ?? l.emi_amount);
-      const cap = Math.max(0, Number(l.outstanding_amount));
+      // A missing outstanding_amount would make the whole deduction NaN; don't cap then.
+      const outstanding = Number(l.outstanding_amount);
+      const cap = Number.isFinite(outstanding) ? Math.max(0, outstanding) : base;
       return sum + Math.min(base, cap);
     }, 0);
   }
